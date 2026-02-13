@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oftavision.ro — Sitemap GEO Visual v2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D3B66;
+  --blue: #1E7BB8;
+  --teal: #009B8D;
+  --green: #27AE60;
+  --orange: #E67E22;
+  --red: #C0392B;
+  --gold: #D4A843;
+  --purple: #8E44AD;
+  --bg: #F8F6F2;
+  --card: #FFFFFF;
+  --text: #2C2C3A;
+  --muted: #7A7A8A;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+.header {
+  background: var(--navy);
+  padding: 40px 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 400px; height: 100%;
+  background: linear-gradient(135deg, transparent 30%, rgba(30,123,184,0.15));
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.header .sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+.header .stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.header .stat { display: flex; flex-direction: column; }
+.header .stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.header .stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+.header .new-badge {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.legend {
+  display: flex;
+  gap: 24px;
+  padding: 16px 40px;
+  background: #fff;
+  border-bottom: 1px solid #E8E6E2;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.filter-btns {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 4px 14px;
+  border: 1.5px solid #DDD;
+  border-radius: 20px;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--muted);
+}
+.filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+.filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.main { padding: 40px; }
+
+.cluster {
+  margin-bottom: 48px;
+  animation: fadeUp 0.5s ease both;
+}
+.cluster:nth-child(2) { animation-delay: 0.05s; }
+.cluster:nth-child(3) { animation-delay: 0.1s; }
+.cluster:nth-child(4) { animation-delay: 0.15s; }
+.cluster:nth-child(5) { animation-delay: 0.2s; }
+.cluster:nth-child(6) { animation-delay: 0.25s; }
+.cluster:nth-child(7) { animation-delay: 0.3s; }
+.cluster:nth-child(8) { animation-delay: 0.35s; }
+.cluster:nth-child(9) { animation-delay: 0.4s; }
+.cluster:nth-child(10) { animation-delay: 0.45s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cluster-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.cluster-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.cluster-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+  letter-spacing: -0.3px;
+}
+.cluster-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.cluster-count {
+  margin-left: auto;
+  background: var(--bg);
+  border: 1.5px solid #E0DED8;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.cluster-new {
+  background: var(--orange);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.page-card {
+  background: var(--card);
+  border: 1px solid #E8E6E2;
+  border-radius: 12px;
+  padding: 16px 18px;
+  transition: all 0.25s;
+  position: relative;
+}
+.page-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 16px rgba(30,123,184,0.1);
+  transform: translateY(-2px);
+}
+.page-card.pillar {
+  border-left: 4px solid var(--navy);
+  background: linear-gradient(135deg, #fff 85%, rgba(13,59,102,0.03));
+}
+.page-card.new-page {
+  border-left: 4px solid var(--orange);
+  background: linear-gradient(135deg, #fff 85%, rgba(230,126,34,0.04));
+}
+.page-card .phase-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.page-card .page-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.page-card .page-url {
+  font-size: 10.5px;
+  color: var(--teal);
+  font-weight: 500;
+  word-break: break-all;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+.page-card .page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.page-card .tag {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(13,59,102,0.06);
+  color: var(--navy);
+}
+.tag.schema { background: rgba(0,155,141,0.08); color: var(--teal); }
+.tag.pillar-tag { background: rgba(212,168,67,0.12); color: #9A7520; }
+.tag.phase-l { background: rgba(39,174,96,0.1); color: var(--green); }
+.tag.phase-2 { background: rgba(230,126,34,0.1); color: var(--orange); }
+.tag.phase-3 { background: rgba(192,57,43,0.1); color: var(--red); }
+.tag.new-tag { background: rgba(230,126,34,0.15); color: var(--orange); }
+
+.page-card .words {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* NAVBAR PREVIEW */
+.navbar-preview {
+  margin-bottom: 48px;
+  background: var(--navy);
+  border-radius: 16px;
+  padding: 24px 28px;
+  color: #fff;
+}
+.navbar-preview h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: var(--gold);
+}
+.navbar-items {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.navbar-item {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.navbar-item.cta {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.navbar-item.new-nav {
+  border-color: var(--orange);
+  position: relative;
+}
+.navbar-item.new-nav::after {
+  content: 'NOU';
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  background: var(--orange);
+  font-size: 7px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+.navbar-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+  padding-left: 16px;
+}
+
+/* LINKING */
+.linking-section {
+  margin-top: 48px;
+  padding: 32px;
+  background: var(--navy);
+  border-radius: 20px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.linking-section::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(30,123,184,0.15);
+}
+.linking-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.flow-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--gold);
+  font-weight: 700;
+  min-width: 130px;
+}
+.flow-node {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.flow-node.new-flow {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.flow-arrow { color: var(--gold); font-size: 14px; }
+
+/* SUMMARY */
+.summary {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.summary-card {
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.summary-card.phase1 { background: linear-gradient(135deg, #27AE60, #219A52); }
+.summary-card.phase2 { background: linear-gradient(135deg, #E67E22, #D4711A); }
+.summary-card.phase3 { background: linear-gradient(135deg, #C0392B, #A93226); }
+.summary-card .s-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  color: #fff;
+  font-weight: 700;
+}
+.summary-card .s-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+}
+.summary-card .s-detail {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* CHANGES LOG */
+.changes-log {
+  margin-top: 48px;
+  background: #fff;
+  border: 2px solid var(--orange);
+  border-radius: 16px;
+  padding: 28px;
+}
+.changes-log h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+.change-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.change-bullet {
+  color: var(--orange);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Oftavision.ro — Sitemap v2 <span class="new-badge">Actualizat</span></h1>
+  <div class="sub">Centru de Excelență Transplant de Cornee · Optometrie · Oftalmopediatrie · GEO + AEO + SEO</div>
+  <div class="stats">
+    <div class="stat"><span class="stat-num">82</span><span class="stat-label">Pagini unice</span></div>
+    <div class="stat"><span class="stat-num">9</span><span class="stat-label">Clustere GEO</span></div>
+    <div class="stat"><span class="stat-num">17</span><span class="stat-label">Template-uri</span></div>
+    <div class="stat"><span class="stat-num">100+</span><span class="stat-label">La 12 luni</span></div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Lansare</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Faza 2</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Faza 3</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold); border: 1px solid #B8922F;"></div>Pillar</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--orange); border: 2px solid #fff; outline: 2px solid var(--orange);"></div>Nou v2</div>
+  <div class="filter-btns">
+    <button class="filter-btn active" data-filter="all">Toate</button>
+    <button class="filter-btn" data-filter="1">Lansare</button>
+    <button class="filter-btn" data-filter="2">Faza 2</button>
+    <button class="filter-btn" data-filter="3">Faza 3</button>
+  </div>
+</div>
+
+<div class="main" id="main"></div>
+
+<script>
+const clusters = [
+  {
+    id: 'transplant',
+    title: 'Transplant de Cornee',
+    subtitle: 'Hub de autoritate · Nucleul strategic al site-ului',
+    icon: '◆', color: '#0D3B66',
+    pages: [
+      { title: 'Transplantul de Cornee in Romania', url: '/servicii/transplant-de-cornee', phase: 1, pillar: true, words: '3000+', schema: 'MedicalProcedure', tags: ['FAQ', 'Video'] },
+      { title: 'DMEK — Transplant Endotelial', url: '/servicii/transplant-cornee/dmek', phase: 1, words: '1500-2000', schema: 'MedicalProcedure' },
+      { title: 'DALK — Transplant Lamelar Anterior', url: '/servicii/transplant-cornee/dalk', phase: 1, words: '1500-2000', schema: 'MedicalProcedure' },
+      { title: 'Recuperare dupa transplant — timeline', url: '/blog/recuperare-transplant-cornee', phase: 1, words: '2000+', schema: 'Article' },
+      { title: 'Preturi si decontare CNAS 2026', url: '/blog/transplant-cornee-pret-decontare', phase: 1, words: '1500+', schema: 'Article' },
+      { title: 'Ghid complet transplant cornee', url: '/blog/transplant-cornee-ghid-complet', phase: 1, words: '3000+', schema: 'Article' },
+      { title: 'DSAEK — Transplant Endotelial cu Stroma', url: '/servicii/transplant-cornee/dsaek', phase: 2, words: '1000-1500' },
+      { title: 'PKP — Keratoplastie Penetranta', url: '/servicii/transplant-cornee/pkp', phase: 2, words: '1000-1500' },
+      { title: 'DMEK vs DALK vs PKP — comparatie', url: '/blog/dmek-vs-dalk-vs-pkp', phase: 2, words: '1500+' },
+      { title: 'Lista de asteptare: stat vs privat', url: '/blog/lista-asteptare-transplant', phase: 2 },
+      { title: 'Respingerea transplantului', url: '/blog/respingere-transplant-cornee', phase: 2 },
+      { title: 'Transplant esuat — optiuni', url: '/blog/transplant-cornee-esuat', phase: 3 },
+      { title: 'Pregatire pentru transplant', url: '/blog/pregatire-transplant', phase: 3 },
+    ]
+  },
+  {
+    id: 'keratoconus',
+    title: 'Keratoconus & Crosslinking',
+    subtitle: '„Transplantul se poate evita" · Filosofia clinicii',
+    icon: '◎', color: '#1E7BB8',
+    pages: [
+      { title: 'Keratoconus & Cross-Linking', url: '/servicii/keratoconus-crosslinking', phase: 1, pillar: true, words: '2500+', schema: 'MedicalProcedure', tags: ['FAQ'] },
+      { title: 'Keratoconus — afectiune', url: '/afectiuni/keratoconus', phase: 1, schema: 'MedicalCondition' },
+      { title: 'Cum eviti transplantul in 90% din cazuri', url: '/blog/keratoconus-evitare-transplant', phase: 1, words: '2000+', schema: 'Article' },
+      { title: 'Crosslinking cornean — pas cu pas', url: '/blog/crosslinking-cornean', phase: 2 },
+      { title: 'Keratoconus la copii si adolescenti', url: '/blog/keratoconus-copii', phase: 2 },
+      { title: 'Lentile sclerale pentru keratoconus', url: '/blog/lentile-sclerale-keratoconus', phase: 2 },
+      { title: 'Semne de progresie', url: '/blog/semne-progresie-keratoconus', phase: 3 },
+      { title: 'Keratoconus si sarcina', url: '/blog/keratoconus-sarcina', phase: 3 },
+      { title: 'Inele intracorneene (ICRS)', url: '/blog/inele-intracorneene', phase: 3 },
+    ]
+  },
+  {
+    id: 'cataracta',
+    title: 'Cataracta',
+    subtitle: 'Volumul de pacienti · Viata fara ochelari · Investesc in vederea mea',
+    icon: '●', color: '#009B8D',
+    pages: [
+      { title: 'Chirurgia Cataractei', url: '/servicii/chirurgie-cataracta', phase: 1, pillar: true, words: '2500+', schema: 'MedicalProcedure', tags: ['FAQ'] },
+      { title: 'Cataracta — afectiune', url: '/afectiuni/cataracta', phase: 1, schema: 'MedicalCondition' },
+      { title: 'Ghid complet cataracta', url: '/blog/chirurgia-cataractei-ghid', phase: 1, words: '2000+', schema: 'Article' },
+      { title: 'Alegerea lentilei intraoculare', url: '/blog/alegerea-lentilei-intraoculare', phase: 2 },
+      { title: 'Viata fara ochelari dupa cataracta', url: '/blog/viata-fara-ochelari', phase: 2 },
+      { title: 'Chirurgie Refractive / Viata fara Ochelari', url: '/servicii/chirurgie-refractiva', phase: 2 },
+      { title: 'Investesc in vederea mea — ce inseamna lentilele premium', url: '/blog/lentile-premium-cataracta', phase: 2, isNew: true },
+      { title: 'Cataracta pediatrica', url: '/blog/cataracta-pediatrica', phase: 3 },
+    ]
+  },
+  {
+    id: 'optometrie',
+    title: 'Optometrie & Optica Medicala',
+    subtitle: 'NOU · Lentile sclerale · Dioptrii extreme · Ochelari progresivi',
+    icon: '◉', color: '#6C3483', isNew: true,
+    pages: [
+      { title: 'Optometrie & Optica Medicala — PILLAR', url: '/servicii/optometrie-optica-medicala', phase: 1, pillar: true, words: '2500+', schema: 'MedicalProcedure', tags: ['FAQ'], isNew: true },
+      { title: 'Lentile Sclerale Personalizate', url: '/servicii/lentile-sclerale', phase: 1, isNew: true, words: '1500+', schema: 'MedicalProcedure' },
+      { title: 'Ochelari Progresivi Personalizati', url: '/servicii/ochelari-progresivi', phase: 1, isNew: true, words: '1500+' },
+      { title: 'Dioptrii Extreme (Fortissima)', url: '/servicii/dioptrii-extreme-fortissima', phase: 1, isNew: true, words: '1200+' },
+      { title: 'Solutii pentru Astigmatism Complex', url: '/servicii/astigmatism-solutii', phase: 2, isNew: true },
+      { title: 'Cum iti alegi ochelarii potriviti', url: '/blog/cum-alegi-ochelari', phase: 2, isNew: true },
+      { title: 'Lentile sclerale vs lentile de contact', url: '/blog/lentile-sclerale-vs-contact', phase: 2, isNew: true },
+      { title: 'Ochelari progresivi — ghid complet', url: '/blog/ghid-ochelari-progresivi', phase: 3, isNew: true },
+    ]
+  },
+  {
+    id: 'afectiuni',
+    title: 'Afectiuni Corneene',
+    subtitle: 'Satellite cluster transplant · Pacientii cauta diagnostic',
+    icon: '▲', color: '#8E44AD',
+    pages: [
+      { title: 'Hub Afectiuni', url: '/afectiuni', phase: 1, tags: ['Hub'] },
+      { title: 'Distrofia Fuchs', url: '/afectiuni/distrofia-fuchs', phase: 1, schema: 'MedicalCondition', tags: ['FAQ'] },
+      { title: 'Edem Cornean', url: '/afectiuni/edem-cornean', phase: 1, schema: 'MedicalCondition' },
+      { title: 'Astigmatism', url: '/afectiuni/astigmatism', phase: 1, schema: 'MedicalCondition', isNew: true },
+      { title: 'Cicatrici Corneene', url: '/afectiuni/cicatrici-corneene', phase: 2, schema: 'MedicalCondition' },
+      { title: 'Cornee Zgariate (Eroziune)', url: '/afectiuni/cornee-zgariata', phase: 2, schema: 'MedicalCondition' },
+      { title: 'Keratita', url: '/afectiuni/keratita', phase: 2, schema: 'MedicalCondition' },
+      { title: 'Ectazii Corneene', url: '/afectiuni/ectazii-corneene', phase: 3 },
+      { title: 'Ulcer Cornean Sever', url: '/afectiuni/ulcer-cornean', phase: 3 },
+      { title: 'Degenerescenta Pellucida', url: '/afectiuni/degenerescenta-pellucida', phase: 3 },
+    ]
+  },
+  {
+    id: 'pediatrie',
+    title: 'Oftalmopediatrie',
+    subtitle: 'Vino cu copilul! · Dr. Nascutzy · Dr. Dobre · Personalizat',
+    icon: '★', color: '#E67E22',
+    pages: [
+      { title: 'Oftalmopediatrie — PILLAR', url: '/servicii/oftalmopediatrie', phase: 1, pillar: true, words: '2500+', schema: 'MedicalProcedure', tags: ['FAQ'] },
+      { title: 'Vino cu copilul la Oftavision', url: '/servicii/vino-cu-copilul', phase: 1, isNew: true, words: '1500+', tags: ['Landing'] },
+      { title: 'Ochelari pentru copii — Optica Pediatrica', url: '/servicii/ochelari-copii', phase: 1, isNew: true },
+      { title: 'Retinopatie de Prematuritate (ROP)', url: '/afectiuni/retinopatie-prematuritate', phase: 2 },
+      { title: 'Ambliopie (Ochiul Lenes)', url: '/afectiuni/ambliopie', phase: 2 },
+      { title: 'Cand sa mergi cu copilul la oftalmolog', url: '/blog/cand-mergi-cu-copilul-la-oftalmolog', phase: 2 },
+      { title: 'Strabism', url: '/afectiuni/strabism', phase: 3 },
+      { title: 'Controlul Miopiei la Copii', url: '/afectiuni/miopie-copii', phase: 3 },
+    ]
+  },
+  {
+    id: 'resurse',
+    title: 'Resurse Pacienti',
+    subtitle: 'NOU · Ghiduri descarcabile · Oftalmologie pe intelesul tuturor',
+    icon: '▣', color: '#2980B9', isNew: true,
+    pages: [
+      { title: 'Hub Resurse Pacienti', url: '/resurse-pacienti', phase: 1, isNew: true, tags: ['Hub'] },
+      { title: 'Ghid Pacient: Transplant de Cornee', url: '/resurse-pacienti/ghid-transplant-cornee', phase: 1, isNew: true, words: '2000+', tags: ['PDF'] },
+      { title: 'Ghid Pacient: Keratoconus', url: '/resurse-pacienti/ghid-keratoconus', phase: 1, isNew: true, words: '2000+', tags: ['PDF'] },
+      { title: 'Ghid Pacient: Cataracta', url: '/resurse-pacienti/ghid-cataracta', phase: 1, isNew: true, words: '2000+', tags: ['PDF'] },
+      { title: 'Ghid Pacient: Astigmatism', url: '/resurse-pacienti/ghid-astigmatism', phase: 2, isNew: true, tags: ['PDF'] },
+      { title: 'Ghid Pacient: Ochelari Progresivi', url: '/resurse-pacienti/ghid-ochelari-progresivi', phase: 2, isNew: true, tags: ['PDF'] },
+      { title: 'Oftalmologie pe Intelesul Tuturor (hub)', url: '/oftalmologie-pe-intelesul-tuturor', phase: 1, isNew: true, pillar: true, tags: ['Landing', 'GEO'] },
+    ]
+  },
+  {
+    id: 'autoritate',
+    title: 'Autoritate & Echipa',
+    subtitle: 'Physician authority · +Dr. Dobre (NOU)',
+    icon: '✦', color: '#D4A843',
+    pages: [
+      { title: 'Hub Echipa Medicala', url: '/echipa', phase: 1, tags: ['Hub'] },
+      { title: 'Dr. Alina Gheorghe — Authority', url: '/echipa/dr-alina-gheorghe', phase: 1, schema: 'Physician', tags: ['Authority'] },
+      { title: 'Dr. Constanta Nascutzy', url: '/echipa/dr-constanta-nascutzy', phase: 1, schema: 'Physician' },
+      { title: 'Dr. Dobre', url: '/echipa/dr-dobre', phase: 1, schema: 'Physician', isNew: true },
+      { title: 'Dr. Ana-Maria Arghirescu', url: '/echipa/dr-ana-maria-arghirescu', phase: 1, schema: 'Physician' },
+      { title: 'Dr. Anca Onofrei', url: '/echipa/dr-anca-onofrei', phase: 1, schema: 'Physician' },
+      { title: 'Dr. Matei Morosanu', url: '/echipa/dr-matei-morosanu', phase: 1, schema: 'Physician' },
+      { title: 'Dr. Radu Manole', url: '/echipa/dr-radu-manole', phase: 1, schema: 'Physician' },
+      { title: 'Dr. Routa Troi', url: '/echipa/dr-routa-troi', phase: 1, schema: 'Physician' },
+      { title: 'Cazuri Clinice (Hub)', url: '/cazuri', phase: 2, tags: ['Hub'] },
+      { title: 'Publicatii si Congrese', url: '/echipa/dr-alina-gheorghe/publicatii', phase: 2 },
+    ]
+  },
+  {
+    id: 'structural',
+    title: 'Structura & Functional',
+    subtitle: 'Homepage · Locatii · Blog · Video · Conversie · Glosar',
+    icon: '■', color: '#5D6D7E',
+    pages: [
+      { title: 'Homepage (19+ sectiuni)', url: '/', phase: 1, pillar: true, tags: ['FAQ', 'Schema'] },
+      { title: 'Despre Oftavision', url: '/despre-noi', phase: 1 },
+      { title: 'Hub Servicii', url: '/servicii', phase: 1, tags: ['Hub'] },
+      { title: 'Consultatii & Investigatii', url: '/servicii/consultatii-investigatii', phase: 1 },
+      { title: 'Hub Clinici', url: '/clinici', phase: 1, tags: ['Hub'], schema: 'LocalBusiness' },
+      { title: 'Clinica Bucuresti', url: '/clinici/bucuresti', phase: 1, schema: 'LocalBusiness' },
+      { title: 'Clinica Calarasi', url: '/clinici/calarasi', phase: 1, schema: 'LocalBusiness' },
+      { title: 'Clinica Urziceni', url: '/clinici/urziceni', phase: 1, schema: 'LocalBusiness' },
+      { title: 'Clinica Caracal', url: '/clinici/caracal', phase: 1, schema: 'LocalBusiness' },
+      { title: 'Hub Blog', url: '/blog', phase: 1, tags: ['Hub'] },
+      { title: 'Hub Video Educational', url: '/video', phase: 1, schema: 'VideoObject' },
+      { title: 'FAQ (20+ intrebari)', url: '/intrebari-frecvente', phase: 1, schema: 'FAQPage' },
+      { title: 'Contact', url: '/contact', phase: 1 },
+      { title: 'Programare Online', url: '/programare', phase: 1, tags: ['Conversie'] },
+      { title: 'Confidentialitate', url: '/politica-confidentialitate', phase: 1 },
+      { title: 'Termeni', url: '/termeni-si-conditii', phase: 1 },
+      { title: 'Cookies', url: '/politica-cookies', phase: 1 },
+      { title: 'CNAS Decontare', url: '/cnas', phase: 2 },
+      { title: 'Glosar Oftalmologie (Hub + 10 termeni)', url: '/glosar', phase: 3, tags: ['11 pag.'] },
+    ]
+  }
+];
+
+const phaseColors = { 1: 'var(--green)', 2: 'var(--orange)', 3: 'var(--red)' };
+const phaseLabels = { 1: 'Lansare', 2: 'Faza 2', 3: 'Faza 3' };
+
+function renderClusters(filter = 'all') {
+  const main = document.getElementById('main');
+  let html = '';
+
+  // NAVBAR PREVIEW
+  if (filter === 'all') {
+    html += `<div class="navbar-preview">
+      <h3>Navbar — Structura actualizata</h3>
+      <div class="navbar-items">
+        <div class="navbar-item">Servicii ▾</div>
+        <div class="navbar-item">Afectiuni ▾</div>
+        <div class="navbar-item new-nav">Optometrie & Optica ▾</div>
+        <div class="navbar-item">Clinici si Echipa ▾</div>
+        <div class="navbar-item new-nav">Resurse Pacienti ▾</div>
+        <div class="navbar-item">FAQ</div>
+        <div class="navbar-item cta">Programeaza-te</div>
+      </div>
+      <div class="navbar-sub">Sub Servicii: Transplant · Cataracta · Keratoconus · Oftalmopediatrie · Consultatii</div>
+      <div class="navbar-sub">Sub Optometrie: Lentile Sclerale · Ochelari Progresivi · Dioptrii Extreme · Ochelari Copii</div>
+      <div class="navbar-sub">Sub Resurse: Ghiduri Pacienti · Oftalmologie pe Intelesul Tuturor · Video Educational · Blog</div>
+    </div>`;
+  }
+
+  clusters.forEach(c => {
+    const filtered = filter === 'all' ? c.pages : c.pages.filter(p => p.phase == filter);
+    if (filtered.length === 0) return;
+
+    const newBadge = c.isNew ? `<span class="cluster-new">NOU</span>` : '';
+
+    html += `<div class="cluster">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:${c.color}">${c.icon}</div>
+        <div>
+          <div class="cluster-title">${c.title}</div>
+          <div class="cluster-subtitle">${c.subtitle}</div>
+        </div>
+        ${newBadge}
+        <div class="cluster-count">${filtered.length} pag.</div>
+      </div>
+      <div class="pages-grid">`;
+
+    filtered.forEach(p => {
+      const pillarClass = p.pillar ? ' pillar' : (p.isNew ? ' new-page' : '');
+      const phaseClass = p.phase === 1 ? 'phase-l' : p.phase === 2 ? 'phase-2' : 'phase-3';
+
+      let tagsHtml = `<span class="tag ${phaseClass}">${phaseLabels[p.phase]}</span>`;
+      if (p.pillar) tagsHtml += `<span class="tag pillar-tag">Pillar</span>`;
+      if (p.isNew) tagsHtml += `<span class="tag new-tag">NOU v2</span>`;
+      if (p.schema) tagsHtml += `<span class="tag schema">${p.schema}</span>`;
+      if (p.tags) p.tags.forEach(t => { tagsHtml += `<span class="tag">${t}</span>`; });
+
+      html += `<div class="page-card${pillarClass}">
+        <div class="page-title"><span class="phase-dot" style="background:${phaseColors[p.phase]}"></span>${p.title}</div>
+        <div class="page-url">oftavision.ro${p.url}</div>
+        <div class="page-meta">${tagsHtml}</div>
+        ${p.words ? `<div class="words">${p.words} cuvinte</div>` : ''}
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  if (filter === 'all') {
+    // Internal linking
+    html += `<div class="linking-section">
+      <h2>Harta de Internal Linking</h2>
+      ${renderFlow('Flux Fuchs', ['Distrofie Fuchs', 'Edem cornean', 'DMEK', 'Transplant', 'Recuperare', 'Dr. Gheorghe'])}
+      ${renderFlow('Flux Keratoconus', ['Keratoconus', 'Crosslinking', 'Lentile sclerale', 'KC avansat', 'Transplant', 'DALK'])}
+      ${renderFlow('Flux Cataracta', ['Cataracta', 'Lentile IOL', 'Lentile premium', 'Fara ochelari', 'Chirurgie refr.'], [2])}
+      ${renderFlow('Flux Pediatric', ['Vino cu copilul', 'Oftalmopediatrie', 'Ochelari copii', 'ROP', 'Ambliopie', 'Miopie'], [0, 2])}
+      ${renderFlow('Flux Optometrie', ['Optometrie', 'Lentile sclerale', 'Ochelari progresivi', 'Dioptrii extreme', 'Astigmatism'], [0, 1, 2, 3, 4])}
+      ${renderFlow('Flux Resurse', ['Ghid pacient', 'Afectiune', 'Serviciu', 'Programare'], [0])}
+      ${renderFlow('Flux Glosar', ['Glosar termen', 'Afectiune', 'Serviciu', 'Profil medic', 'Cazuri'])}
+    </div>`;
+
+    // Summary
+    const p1 = clusters.reduce((s,c) => s + c.pages.filter(p=>p.phase===1).length, 0);
+    const p2 = clusters.reduce((s,c) => s + c.pages.filter(p=>p.phase===2).length, 0);
+    const p3 = clusters.reduce((s,c) => s + c.pages.filter(p=>p.phase===3).length, 0);
+    html += `<div class="summary">
+      <div class="summary-card phase1">
+        <div class="s-num">${p1}</div>
+        <div class="s-label">Lansare</div>
+        <div class="s-detail">Sapt. 1-4</div>
+      </div>
+      <div class="summary-card phase2">
+        <div class="s-num">+${p2}</div>
+        <div class="s-label">Faza 2</div>
+        <div class="s-detail">Sapt. 5-12 · Total ${p1+p2}</div>
+      </div>
+      <div class="summary-card phase3">
+        <div class="s-num">+${p3}</div>
+        <div class="s-label">Faza 3</div>
+        <div class="s-detail">Luna 4-12 · Total ${p1+p2+p3}+</div>
+      </div>
+    </div>`;
+
+    // Changes log
+    html += `<div class="changes-log">
+      <h3>Ce s-a schimbat in v2</h3>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Cluster NOU: Optometrie & Optica Medicala</strong> — 8 pagini: lentile sclerale personalizate, ochelari progresivi personalizati, dioptrii extreme (Fortissima), solutii astigmatism complex</div>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Cluster NOU: Resurse Pacienti</strong> — 7 pagini: ghiduri descarcabile (transplant, keratoconus, cataracta, astigmatism, ochelari progresivi) + hub "Oftalmologie pe Intelesul Tuturor"</div>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Navbar actualizat</strong> — Adaugat "Optometrie & Optica" si "Resurse Pacienti" ca elemente principale de navigare</div>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Oftalmopediatrie extinsa</strong> — Landing "Vino cu copilul la Oftavision" + "Ochelari pentru copii" + Dr. Dobre in echipa</div>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Dr. Dobre</strong> — adaugata in cluster Autoritate & Echipa (oftalmopediatrie)</div>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Astigmatism</strong> — pagina afectiune dedicata in cluster Afectiuni Corneene</div>
+      <div class="change-item"><span class="change-bullet">+</span><strong>Cataracta: "Investesc in vederea mea"</strong> — articol nou despre lentile premium si valoarea investitiei</div>
+      <div class="change-item"><span class="change-bullet">=</span>Total pagini: 71 → <strong>82</strong> (+11 pagini noi)</div>
+    </div>`;
+  }
+
+  main.innerHTML = html;
+}
+
+function renderFlow(label, nodes, newIndices = []) {
+  let html = `<div class="flow"><span class="flow-label">${label}</span>`;
+  nodes.forEach((n, i) => {
+    const cls = newIndices.includes(i) ? ' new-flow' : '';
+    html += `<span class="flow-node${cls}">${n}</span>`;
+    if (i < nodes.length - 1) html += `<span class="flow-arrow">→</span>`;
+  });
+  return html + '</div>';
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderClusters(btn.dataset.filter);
+  });
+});
+
+renderClusters();
+</script>
+</body>
+</html>
